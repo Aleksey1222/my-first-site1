@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Контакты | Мир высоких технологий</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', 'Segoe UI', system-ui, sans-serif;
+            background: linear-gradient(135deg, #0f0c29 0%, #1a1a3e 50%, #24243e 100%);
+            color: #f0f0f0;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(255,255,255,0.05);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #00d2ff, #3a7bd5);
+            border-radius: 10px;
+        }
+
+        header {
+            background: rgba(15, 25, 45, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(0, 210, 255, 0.3);
+            padding: 18px 40px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo a {
+            font-size: 28px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #00d2ff, #3a7bd5, #667eea);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.3s;
+        }
+
+        .logo a i {
+            font-size: 32px;
+            background: linear-gradient(135deg, #00d2ff, #3a7bd5);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .logo a:hover {
+            transform: scale(1.05);
+            filter: drop-shadow(0 0 15px rgba(0,210,255,0.5));
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 15px;
+        }
+
+        .nav-menu a {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #e0e0e0;
+            text-decoration: none;
+            padding: 10px 24px;
+            border-radius: 40px;
+            font-weight: 600;
+            transition: all 0.3s;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .nav-menu a:hover, .nav-menu a.active {
+            background: linear-gradient(135deg, #00d2ff, #3a7bd5);
+            color: white;
+            border-color: transparent;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0,210,255,0.4);
+        }
+
+        .page-header {
+            text-align: center;
+            padding: 60px 20px 40px;
+        }
+
+        .page-header h1 {
+            font-size: 48px;
+            background: linear-gradient(135deg, #00d2ff, #3a7bd5, #667eea);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 15px;
+        }
+
+        main {
+            flex: 1;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            width: 100%;
+        }
+
+        .contacts-flex {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .contacts-flex > * {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .info-card, .form-card {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 28px;
+            padding: 35px;
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: all 0.3s;
+        }
+
+        .info-card:hover, .form-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(0,210,255,0.5);
+            box-shadow: 0 15px 35px rgba(0,210,255,0.2);
+        }
+
+        .card-avatar {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, #00d2ff, #3a7bd5);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            transition: all 0.3s;
+        }
+
+        .info-card:hover .card-avatar {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(0,210,255,0.5);
+        }
+
+        .card-avatar i {
+            font-size: 55px;
+            color: white;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 10px;
+            color: #00d2ff;
+        }
+
+        .specialization {
+            text-align: center;
+            color: #aaa;
+            margin-bottom: 25px;
+        }
+
+        .contact-details {
+            margin: 25px 0;
+        }
+
+        .detail-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .detail-item i {
+            width: 25px;
+            color: #00d2ff;
+        }
+
+        .social-flex {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .social-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            background: rgba(255,255,255,0.05);
+            color: #e0e0e0;
+        }
+
+        .social-item:hover {
+            transform: translateY(-3px);
+            background: linear-gradient(135deg, #00d2ff, #3a7bd5);
+            color: white;
+        }
+
+        .form-card h3 {
+            font-size: 24px;
+            margin-bottom: 25px;
+            color: #00d2ff;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group label {
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #00d2ff;
+        }
+
+        .required-star {
+            color: #ff4757;
+        }
+
+        .form-input {
+            padding: 14px 18px;
+            background: rgba(0,0,0,0.3);
+            border: 2px solid rgba(255,255,255,0.1);
+            border-radius: 16px;
+            font-size: 16px;
+            color: white;
+            transition: all 0.3s;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #00d2ff;
+            box-shadow: 0 0 0 3px rgba(0,210,255,0.2);
+        }
+
+        .form-input::placeholder {
+            color: #888;
+        }
+
+        .checkbox-group {
+            flex-direction: row;
+            align-items: center;
+        }
+
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #00d2ff, #3a7bd5);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,210,255,0.4);
+        }
+
+        .extra-flex {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .extra-flex > * {
+            flex: 1;
+            min-width: 250px;
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 24px;
+            padding: 28px;
+            transition: all 0.3s;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .extra-flex > *:hover {
+            transform: translateY(-5px);
+            border-color: rgba(0,210,255,0.5);
+        }
+
+        .work-hours h3, .faq-block h3 {
+            color: #00d2ff;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .schedule-list {
+            list-style: none;
+        }
+
+        .schedule-list li {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .response-time {
+            background: rgba(0,210,255,0.1);
+            padding: 12px;
+            border-radius: 16px;
+            margin-top: 15px;
+            text-align: center;
+        }
+
+        .faq-item {
+            margin-bottom: 20px;
+        }
+
+        .faq-question {
+            font-weight: bold;
+            color: #00d2ff;
+            cursor: pointer;
+            padding: 8px 0;
+        }
+
+        .faq-answer {
+            color: #aaa;
+            font-size: 14px;
+            padding-left: 25px;
+            margin-top: 5px;
+            display: none;
+        }
+
+        footer {
+            background: rgba(15, 25, 45, 0.95);
+            backdrop-filter: blur(10px);
+            text-align: center;
+            padding: 35px;
+            margin-top: auto;
+            border-top: 1px solid rgba(0,210,255,0.2);
+        }
+
+        .footer-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            .contacts-flex {
+                flex-direction: column;
+            }
+            .extra-flex {
+                flex-direction: column;
+            }
+            .page-header h1 {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <a href="index.html">
+                    <i class="fas fa-microchip"></i>
+                    <span>TechFuture</span>
+                </a>
+            </div>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="index.html"><i class="fas fa-home"></i> Главная</a></li>
+                    <li><a href="gallery.html"><i class="fas fa-camera"></i> Галерея</a></li>
+                    <li><a href="contacts.html" class="active"><i class="fas fa-envelope"></i> Контакты</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="page-header">
+        <h1><i class="fas fa-address-card"></i> Свяжитесь со мной</h1>
+        <p>Всегда рад новым знакомствам и интересным проектам!</p>
+    </div>
+
+    <main>
+        <div class="contacts-flex">
+            <div class="info-card">
+                <div class="card-avatar">
+                    <i class="fas fa-user-astronaut"></i>
+                </div>
+                <h2>Алексей Семерич</h2>
+                <p class="specialization"><i class="fas fa-code"></i> Студент-разработчик | 1 курс</p>
+                <div class="contact-details">
+                    <div class="detail-item"><i class="fas fa-envelope"></i><span>alexey.semerich@techfuture.ru</span></div>
+                    <div class="detail-item"><i class="fas fa-phone"></i><span>+7 (999) 123-45-67</span></div>
+                    <div class="detail-item"><i class="fas fa-map-marker-alt"></i><span>Россия, Москва</span></div>
+                </div>
+                <div class="social-flex">
+                    <a href="#" class="social-item"><i class="fab fa-telegram"></i> Telegram</a>
+                    <a href="#" class="social-item"><i class="fab fa-github"></i> GitHub</a>
+                    <a href="#" class="social-item"><i class="fab fa-vk"></i> VK</a>
+                </div>
+            </div>
+
+            <div class="form-card">
+                <h3><i class="fas fa-paper-plane"></i> Написать сообщение</h3>
+                <form class="contact-form" id="contactForm">
+                    <div class="form-group">
+                        <label><i class="fas fa-user"></i> Ваше имя <span class="required-star">*</span></label>
+                        <input type="text" class="form-input" placeholder="Иван Иванов" required>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-envelope"></i> Email <span class="required-star">*</span></label>
+                        <input type="email" class="form-input" placeholder="ivan@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-comment"></i> Сообщение <span class="required-star">*</span></label>
+                        <textarea class="form-input" rows="4" placeholder="Ваше сообщение..." required></textarea>
+                    </div>
+                    <div class="form-group checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" required>
+                            <span>Я согласен на обработку персональных данных <span class="required-star">*</span></span>
+                        </label>
+                    </div>
+                    <button type="submit" class="submit-btn"><i class="fas fa-paper-plane"></i> Отправить сообщение</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="extra-flex">
+            <div class="work-hours">
+                <h3><i class="fas fa-clock"></i> Рабочее время</h3>
+                <ul class="schedule-list">
+                    <li><span>Понедельник - Пятница</span><span>10:00 - 20:00</span></li>
+                    <li><span>Суббота</span><span>11:00 - 18:00</span></li>
+                    <li><span>Воскресенье</span><span>Выходной</span></li>
+                </ul>
+                <div class="response-time"><i class="fas fa-bolt"></i> Отвечаю в течение 24 часов</div>
+            </div>
+
+            <div class="faq-block">
+                <h3><i class="fas fa-question-circle"></i> Частые вопросы</h3>
+                <div class="faq-item"><div class="faq-question">Как быстро вы отвечаете?</div><div class="faq-answer">Обычно в течение 1-2 часов в рабочее время.</div></div>
+                <div class="faq-item"><div class="faq-question">Можно ли заказать сайт?</div><div class="faq-answer">Да, я занимаюсь разработкой сайтов на заказ. Напишите мне!</div></div>
+                <div class="faq-item"><div class="faq-question">Какие технологии вы используете?</div><div class="faq-answer">HTML, CSS, JavaScript, React, Node.js</div></div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-flex">
+            <p>© Алексей Семерич, студент 1 курса, 2026 г.</p>
+            <p class="js-status"><i class="fas fa-heart"></i> Всегда на связи!</p>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('contactForm')?.addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('✅ Спасибо за сообщение! Я свяжусь с вами в ближайшее время.');
+            this.reset();
+        });
+
+        document.querySelectorAll('.faq-question').forEach(q => {
+            q.addEventListener('click', function() {
+                const answer = this.nextElementSibling;
+                answer.style.display = answer.style.display === 'block' ? 'none' : 'block';
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Галерея | Мир высоких технологий</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', 'Segoe UI', system-ui, sans-serif;
+            background: linear-gradient(135deg, #0f0c29 0%, #1a1a3e 50%, #24243e 100%);
+            color: #f0f0f0;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(255,255,255,0.05);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #00d2ff, #3a7bd5);
+            border-radius: 10px;
+        }
+
+        header {
+            background: rgba(15, 25, 45, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(0, 210, 255, 0.3);
+            padding: 18px 40px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo a {
+            font-size: 28px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #00d2ff, #3a7bd5, #667eea);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.3s;
+        }
+
+        .logo a i {
+            font-size: 32px;
+            background: linear-gradient(135deg, #00d2ff, #3a7bd5);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .logo a:hover {
+            transform: scale(1.05);
+            filter: drop-shadow(0 0 15px rgba(0,210,255,0.5));
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 15px;
+        }
+
+        .nav-menu a {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #e0e0e0;
+            text-decoration: none;
+            padding: 10px 24px;
+            border-radius: 40px;
+            font-weight: 600;
+            transition: all 0.3s;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .nav-menu a:hover, .nav-menu a.active {
+            background: linear-gradient(135deg, #00d2ff, #3a7bd5);
+            color: white;
+            border-color: transparent;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0,210,255,0.4);
+        }
+
+        .page-header {
+            text-align: center;
+            padding: 60px 20px 40px;
+        }
+
+        .page-header h1 {
+            font-size: 48px;
+            background: linear-gradient(135deg, #00d2ff, #3a7bd5, #667eea);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 15px;
+        }
+
+        .page-header p {
+            font-size: 1.2rem;
+            color: #aaa;
+        }
+
+        main {
+            flex: 1;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+            width: 100%;
+        }
+
+        .controls-panel {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            padding: 20px 30px;
+            border-radius: 60px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .stat-item {
+            background: rgba(0,210,255,0.1);
+            padding: 8px 24px;
+            border-radius: 40px;
+            font-weight: 600;
+            color: #00d2ff;
+            border: 1px solid rgba(0,210,255,0.3);
+        }
+
+        .view-btn {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.2);
+            padding: 8px 28px;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: #e0e0e0;
+            font-weight: 600;
+        }
+
+        .view-btn.active {
+            background: linear-gradient(135deg, #00d2ff, #3a7bd5);
+            color: white;
+            border-color: transparent;
+        }
+
+        .filters {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            padding: 20px 30px;
+            border-radius: 60px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .filter-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .filter-btn {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.2);
+            padding: 8px 24px;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: #e0e0e0;
+            font-weight: 500;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: linear-gradient(135deg, #00d2ff, #3a7bd5);
+            color: white;
+            border-color: transparent;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .gallery-grid.list-view {
+            grid-template-columns: 1fr;
+        }
+
+        .gallery-grid.list-view .image-card {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 700px) {
+            .gallery-grid.list-view .image-card {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .image-card {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 24px;
+            overflow: hidden;
+            transition: all 0.4s;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .image-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(0,210,255,0.5);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .card-image {
+            position: relative;
+            height: 250px;
+            overflow: hidden;
+        }
+
+        .gallery-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .image-card:hover .gallery-img {
+            transform: scale(1.1);
+        }
+
+        .image-overlay {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            display: flex;
+            gap: 10px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .image-card:hover .image-overlay {
+            opacity: 1;
+        }
+
+        .like-btn, .zoom-btn {
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(5px);
+            border: none;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: white;
+            font-size: 18px;
+        }
+
+        .like-btn:hover, .zoom-btn:hover {
+            transform: scale(1.15);
+            background: linear-gradient(135deg, #00d2ff, #3a7bd5);
+        }
+
+        .like-btn.liked {
+            background: linear-gradient(135deg, #ff4757, #ff6b81);
+        }
+
+        .card-content {
+            padding: 25px;
+        }
+
+        .image-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, #00d2ff, #3a7bd5);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .image-date {
+            font-size: 0.85rem;
+            color: #888;
+            margin-bottom: 12px;
+        }
+
+        .image-description {
+            color: #ccc;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .image-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .tag {
+            background: rgba(0,210,255,0.15);
+            color: #00d2ff;
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .image-card.hidden-card {
+            display: none;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.95);
+            backdrop-filter: blur(15px);
+        }
+
+        .modal-content {
+            max-width: 90%;
+            max-height: 90%;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            border-radius: 20px;
+            border: 2px solid rgba(0,210,255,0.5);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 35px;
+            color: white;
+            font-size: 45px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .modal-close:hover {
+            color: #00d2ff;
+            transform: rotate(90deg);
+        }
+
+        footer {
+            background: rgba(15, 25, 45, 0.95);
+            backdrop-filter: blur(10px);
+            text-align: center;
+            padding: 35px;
+            margin-top: auto;
+            border-top: 1px solid rgba(0,210,255,0.2);
+        }
+
+        .footer-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            .controls-panel {
+                flex-direction: column;
+            }
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <a href="index.html">
+                    <i class="fas fa-microchip"></i>
+                    <span>TechFuture</span>
+                </a>
+            </div>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="index.html"><i class="fas fa-home"></i> Главная</a></li>
+                    <li><a href="gallery.html" class="active"><i class="fas fa-camera"></i> Галерея</a></li>
+                    <li><a href="contacts.html"><i class="fas fa-envelope"></i> Контакты</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="page-header">
+        <h1><i class="fas fa-microchip"></i> Галерея технологий</h1>
+        <p>Современные инновации и футуристические концепции</p>
+    </div>
+
+    <main>
+        <div class="controls-panel">
+            <div class="stats">
+                <div class="stat-item">
+                    <i class="fas fa-image"></i>
+                    Изображений: <span id="image-counter">0</span>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-heart"></i>
+                    Всего лайков: <span id="total-likes">0</span>
+                </div>
+            </div>
+            <div class="view-controls">
+                <button id="grid-view" class="view-btn active"><i class="fas fa-th"></i> Сетка</button>
+                <button id="list-view" class="view-btn"><i class="fas fa-list"></i> Список</button>
+            </div>
+        </div>
+
+        <div class="filters">
+            <h3><i class="fas fa-filter"></i> Фильтры:</h3>
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">Все</button>
+                <button class="filter-btn" data-filter="ai">ИИ и Роботы</button>
+                <button class="filter-btn" data-filter="gadgets">Гаджеты</button>
+                <button class="filter-btn" data-filter="future">Футуризм</button>
+            </div>
+        </div>
+
+        <div class="gallery-grid" id="image-gallery">
+            <article class="image-card" data-category="ai">
+                <div class="card-image">
+                    <img src="C:\Users\User\Desktop\Новая папка (5)\images\ai-brain.jpg.jpg" alt="ИИ" class="gallery-img">
+                    <div class="image-overlay">
+                        <button class="like-btn" data-id="1"><i class="far fa-heart"></i><span class="like-count">0</span></button>
+                        <button class="zoom-btn" onclick="openModal(this)"><i class="fas fa-expand"></i></button>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <h3 class="image-title">Искусственный интеллект</h3>
+                    <p class="image-date"><i class="far fa-calendar"></i> 2024 год</p>
+                    <p class="image-description">Нейросети и глубокое обучение меняют наш мир. ИИ уже умеет создавать искусство и диагностировать болезни.</p>
+                    <div class="image-tags"><span class="tag">ИИ</span><span class="tag">нейросети</span></div>
+                </div>
+            </article>
+
+            <article class="image-card" data-category="ai">
+                <div class="card-image">
+                    <img src="C:\Users\User\Desktop\Новая папка (5)\images\robot.jpg.avif" alt="Робот" class="gallery-img">
+                    <div class="image-overlay">
+                        <button class="like-btn" data-id="2"><i class="far fa-heart"></i><span class="like-count">0</span></button>
+                        <button class="zoom-btn" onclick="openModal(this)"><i class="fas fa-expand"></i></button>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <h3 class="image-title">Робототехника</h3>
+                    <p class="image-date"><i class="far fa-calendar"></i> 2024 год</p>
+                    <p class="image-description">Современные роботы становятся частью нашей реальности. Они уже ходят и выполняют сложные задачи.</p>
+                    <div class="image-tags"><span class="tag">роботы</span><span class="tag">автоматизация</span></div>
+                </div>
+            </article>
+
+            <article class="image-card" data-category="future">
+                <div class="card-image">
+                    <img src="C:\Users\User\Desktop\Новая папка (5)\images\quantum.jpg.jpg" alt="Квантовый компьютер" class="gallery-img">
+                    <div class="image-overlay">
+                        <button class="like-btn" data-id="3"><i class="far fa-heart"></i><span class="like-count">0</span></button>
+                        <button class="zoom-btn" onclick="openModal(this)"><i class="fas fa-expand"></i></button>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <h3 class="image-title">Квантовые вычисления</h3>
+                    <p class="image-date"><i class="far fa-calendar"></i> 2024 год</p>
+                    <p class="image-description">Квантовые компьютеры решают задачи, недоступные обычным машинам. Будущее уже наступает!</p>
+                    <div class="image-tags"><span class="tag">кванты</span><span class="tag">суперкомпьютеры</span></div>
+                </div>
+            </article>
+
+            <article class="image-card" data-category="gadgets">
+                <div class="card-image">
+                    <img src="C:\Users\User\Desktop\Новая папка (5)\images\vr-glasses.jpg.avif" alt="VR очки" class="gallery-img">
+                    <div class="image-overlay">
+                        <button class="like-btn" data-id="4"><i class="far fa-heart"></i><span class="like-count">0</span></button>
+                        <button class="zoom-btn" onclick="openModal(this)"><i class="fas fa-expand"></i></button>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <h3 class="image-title">VR и AR технологии</h3>
+                    <p class="image-date"><i class="far fa-calendar"></i> 2024 год</p>
+                    <p class="image-description">Метавселенные и дополненная реальность уже меняют обучение и развлечения.</p>
+                    <div class="image-tags"><span class="tag">VR</span><span class="tag">AR</span></div>
+                </div>
+            </article>
+
+            <article class="image-card" data-category="future">
+                <div class="card-image">
+                    <img src="C:\Users\User\Desktop\Новая папка (5)\images\biotech.jpg.jpg" alt="Биотехнологии" class="gallery-img">
+                    <div class="image-overlay">
+                        <button class="like-btn" data-id="5"><i class="far fa-heart"></i><span class="like-count">0</span></button>
+                        <button class="zoom-btn" onclick="openModal(this)"><i class="fas fa-expand"></i></button>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <h3 class="image-title">Биотехнологии</h3>
+                    <p class="image-date"><i class="far fa-calendar"></i> 2024 год</p>
+                    <p class="image-description">Редактирование генома CRISPR открывает путь к лечению неизлечимых болезней.</p>
+                    <div class="image-tags"><span class="tag">генетика</span><span class="tag">биотех</span></div>
+                </div>
+            </article>
+
+            <article class="image-card" data-category="future">
+                <div class="card-image">
+                    <img src="C:\Users\User\Desktop\Новая папка (5)\images\space.jpg.avif" alt="Космос" class="gallery-img">
+                    <div class="image-overlay">
+                        <button class="like-btn" data-id="6"><i class="far fa-heart"></i><span class="like-count">0</span></button>
+                        <button class="zoom-btn" onclick="openModal(this)"><i class="fas fa-expand"></i></button>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <h3 class="image-title">Космические технологии</h3>
+                    <p class="image-date"><i class="far fa-calendar"></i> 2024 год</p>
+                    <p class="image-description">Человечество возвращается на Луну и готовится к полёту на Марс.</p>
+                    <div class="image-tags"><span class="tag">космос</span><span class="tag">ракеты</span></div>
+                </div>
+            </article>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-flex">
+            <p>© Алексей Семерич, студент 1 курса, 2026 г.</p>
+            <p class="js-status"><i class="fas fa-check-circle"></i> Галерея работает</p>
+        </div>
+    </footer>
+
+    <div id="imageModal" class="modal">
+        <span class="modal-close" onclick="closeModal()">&times;</span>
+        <img class="modal-content" id="modalImage">
+    </div>
+
+    <script>
+        let totalLikes = 0;
+
+        function updateImageCounter() {
+            const visibleImages = document.querySelectorAll('.image-card:not(.hidden-card)');
+            const counterElement = document.getElementById('image-counter');
+            if (counterElement) counterElement.textContent = visibleImages.length;
+        }
+
+        function updateTotalLikesDisplay() {
+            const totalLikesElement = document.getElementById('total-likes');
+            if (totalLikesElement) totalLikesElement.textContent = totalLikes;
+        }
+
+        function setupLikes() {
+            const likeButtons = document.querySelectorAll('.like-btn');
+            likeButtons.forEach(button => {
+                const newButton = button.cloneNode(true);
+                button.parentNode.replaceChild(newButton, button);
+                newButton.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const likesSpan = this.querySelector('.like-count');
+                    let currentCount = parseInt(likesSpan.textContent);
+                    const heartIcon = this.querySelector('i');
+                    if (this.classList.contains('liked')) {
+                        currentCount--;
+                        totalLikes--;
+                        this.classList.remove('liked');
+                        heartIcon.classList.remove('fas');
+                        heartIcon.classList.add('far');
+                    } else {
+                        currentCount++;
+                        totalLikes++;
+                        this.classList.add('liked');
+                        heartIcon.classList.remove('far');
+                        heartIcon.classList.add('fas');
+                    }
+                    likesSpan.textContent = currentCount;
+                    updateTotalLikesDisplay();
+                    this.style.transform = 'scale(1.3)';
+                    setTimeout(() => { this.style.transform = 'scale(1)'; }, 200);
+                });
+            });
+        }
+
+        function setupFilters() {
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            filterButtons.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    filterButtons.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    const filterValue = this.getAttribute('data-filter');
+                    const allCards = document.querySelectorAll('.image-card');
+                    allCards.forEach(card => {
+                        if (filterValue === 'all') card.classList.remove('hidden-card');
+                        else {
+                            const category = card.getAttribute('data-category');
+                            if (category === filterValue) card.classList.remove('hidden-card');
+                            else card.classList.add('hidden-card');
+                        }
+                    });
+                    updateImageCounter();
+                });
+            });
+        }
+
+        function setupViewToggle() {
+            const gridBtn = document.getElementById('grid-view');
+            const listBtn = document.getElementById('list-view');
+            const galleryGrid = document.getElementById('image-gallery');
+            if (gridBtn && listBtn && galleryGrid) {
+                gridBtn.addEventListener('click', () => {
+                    galleryGrid.classList.remove('list-view');
+                    gridBtn.classList.add('active');
+                    listBtn.classList.remove('active');
+                });
+                listBtn.addEventListener('click', () => {
+                    galleryGrid.classList.add('list-view');
+                    listBtn.classList.add('active');
+                    gridBtn.classList.remove('active');
+                });
+            }
+        }
+
+        function openModal(btn) {
+            const modal = document.getElementById('imageModal');
+            const modalImg = document.getElementById('modalImage');
+            const card = btn.closest('.image-card');
+            const img = card.querySelector('.gallery-img');
+            if (modal && modalImg && img) {
+                modal.style.display = 'block';
+                modalImg.src = img.src;
+            }
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('imageModal');
+            if (modal) modal.style.display = 'none';
+        }
+
+        document.addEventListener('click', function(e) {
+            if (e.target === document.getElementById('imageModal')) closeModal();
+        });
+
+        document.addEventListener('DOMContentLoaded', function() {
+            setupLikes();
+            setupFilters();
+            setupViewToggle();
+            updateImageCounter();
+            totalLikes = 0;
+            document.querySelectorAll('.like-count').forEach(span => {
+                totalLikes += parseInt(span.textContent);
+            });
+            updateTotalLikesDisplay();
+        });
+    </script>
+</body>
+</html>
